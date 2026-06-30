@@ -2,6 +2,7 @@ import  express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import router from "./routes/auth_route.js";
 
 //config
 dotenv.config();//bcoz we want to connect with dotenv config=setting or load the port an other varigbles
@@ -13,6 +14,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({extended:false}));
+app.use('/',router)
 //routes 
 app.get('/',(req,res)=>{
     return res.send("hello");
