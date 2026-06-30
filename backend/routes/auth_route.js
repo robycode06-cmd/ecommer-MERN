@@ -1,9 +1,10 @@
 import express from "express";
-import { handleUserSignup } from "../controllers/authentication.js";
+import { handleUserSignup,handleSignin } from "../controllers/authentication.js";
 
 const router = express.Router();
 
 router.post('/signup',handleUserSignup);
+router.post('/login',handleSignin);
 router.get('/signup',(req,res)=>{
     return res.send("signup");
 })
